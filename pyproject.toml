@@ -19,11 +19,13 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
 ]
 dynamic = ["version"]
+dependencies = ["Sphinx>=6.2"]
 
 [project.optional-dependencies]
 dev = [
     "pytest",
     "pytest-randomly",
+    "pytest-playwright",
 ]
 
 [project.urls]
@@ -31,3 +33,6 @@ Repository = "https://github.com/ftnext/sphinx-codelab"
 
 [tool.setuptools.dynamic]
 version = { attr = "sphinx_codelab.__version__" }
+
+[tool.setuptools.package-data]
+sphinx_codelab = ["static/*.css", "static/*.js"]
