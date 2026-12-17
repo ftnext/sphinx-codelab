@@ -144,7 +144,7 @@ def test_references_and_back_to_title(page, codelab):
 @pytest.mark.parametrize("fragment", ["#missing", "#%E0%A4%A"])
 def test_invalid_hash_falls_back_without_error(page, codelab, fragment):
     errors = []
-    page.on("pageerror", errors.append)
+    page.on("pageerror", lambda error: errors.append(error))
     url = tutorial_url(codelab) + fragment
     page.goto(url)
     step(page, 1)
