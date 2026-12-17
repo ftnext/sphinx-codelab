@@ -27,6 +27,15 @@
   overflow-wrap: anywhere;
 }
 
+.codelab-inline-navigation > .codelab-navigation > .logo {
+  font-size: inherit;
+  margin: 0 0 0.5rem;
+}
+
+.codelab-inline-navigation > .codelab-navigation img.logo {
+  max-width: 100%;
+}
+
 .codelab-navigation a[aria-current="step"] {
   font-weight: bold;
 }

@@ -85,7 +85,7 @@ def test_buttons_history_reload_and_keyboard_stage_list(page, codelab):
     expect(page.locator(".codelab-intro")).to_be_visible()
     assert page.evaluate("document.activeElement === document.body")
 
-    links = navigation(page).get_by_role("link")
+    links = navigation(page).locator("ol").get_by_role("link")
     expect(links).to_have_text(["1. 準備", "2. 実行"])
     first_id = stages(page).first.get_attribute("id")
     first_hash = "#" + quote(first_id, safe="")
@@ -179,13 +179,25 @@ def test_full_view_preserves_history_and_uses_hash_on_return(page, codelab):
     stepped.click()
     step(page, 2)
     full.click()
-    first = navigation(page).get_by_role("link").first
+    first = navigation(page).locator("ol").get_by_role("link").first
     first.click()
     expect(page).to_have_url(tutorial_url(codelab) + first.get_attribute("href"))
     expect(stages(page).nth(1)).to_be_visible()
     expect(stages(page).first.locator("h2")).to_be_in_viewport()
     stepped.click()
     step(page, 1)
+
+
+@pytest.mark.parametrize("width", [1280, 390])
+def test_replaced_sidebar_keeps_home_link(page, codelab, width):
+    page.set_viewport_size({"width": width, "height": 844})
+    page.goto(tutorial_url(codelab))
+    nav = navigation(page)
+    home = nav.get_by_role("link", name="sphinx-codelab")
+    expect(home).to_be_visible()
+    assert home.bounding_box()["y"] < nav.locator("ol").bounding_box()["y"]
+    home.click()
+    expect(page).to_have_url((codelab / "index.html").as_uri())
 
 
 def test_print_and_narrow_layout(page, codelab):
@@ -232,6 +244,7 @@ def test_failed_initialization_restores_readability(page, codelab):
     page.goto(tutorial_url(codelab) + "#run-python")
     expect(navigation(page)).to_have_count(0)
     expect(page.locator(".sphinxsidebar .searchformwrapper")).to_be_visible()
+    expect(page.locator(".sphinxsidebar .logo a")).to_be_visible()
     expect(page.locator(".codelab-intro")).to_be_visible()
     expect(stages(page).first).to_be_visible()
     expect(stages(page).nth(1)).to_be_visible()

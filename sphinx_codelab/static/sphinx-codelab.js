@@ -22,6 +22,9 @@
     const main = content.closest("main, [role='main']") || content;
     const sidebar = document.querySelector(".sphinxsidebar");
     const sidebarSlot = sidebar?.querySelector(".sphinxsidebarwrapper") || sidebar;
+    const home = sidebarSlot?.querySelector(".logo a[href], a.logo[href]")?.closest(".logo");
+    const homeParent = home?.parentNode;
+    const homeNext = home?.nextSibling;
     const narrowScreen = window.matchMedia("screen and (max-width: 48rem)");
     const layout = document.createElement("div");
     layout.className = "codelab-layout";
@@ -146,6 +149,7 @@
       layout.append(content);
       content.classList.add("codelab-content");
       content.append(controls);
+      if (home) navigation.prepend(home);
       sidebarSlot?.classList.add("codelab-sidebar-slot");
       placeNavigation();
       showHash();
@@ -155,6 +159,7 @@
       [...stages, ...intros].forEach(element => element.classList.remove("codelab-hidden"));
       content.classList.remove("codelab-content");
       controls.remove();
+      if (home) homeParent.insertBefore(home, homeNext);
       navigation.remove();
       sidebarSlot?.classList.remove("codelab-sidebar-slot");
       sidebar?.classList.remove("codelab-sidebar-empty");
