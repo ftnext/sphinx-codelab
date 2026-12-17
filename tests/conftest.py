@@ -12,7 +12,10 @@ def source(tmp_path_factory):
     shutil.copytree(Path(__file__).resolve().parents[1] / "docs", source, dirs_exist_ok=True)
     index = source / "index.rst"
     original = index.read_text(encoding="utf-8")
-    index.write_text(original.replace("   tutorial\n", "   tutorial\n   nested/single\n"), encoding="utf-8")
+    index.write_text(
+        original.replace("   tutorial\n", "   tutorial\n   nested/single\n   nested/intro-blocks\n"),
+        encoding="utf-8",
+    )
     (source / "nested").mkdir()
     (source / "nested" / "single.rst").write_text(
         "Single stage\n============\n\n"
@@ -23,6 +26,19 @@ def source(tmp_path_factory):
         ".. rubric:: Not a stage\n\n"
         "A footnote reference [#detail]_.\n\n"
         ".. [#detail] Footnote inside the stage.\n",
+        encoding="utf-8",
+    )
+    (source / "nested" / "intro-blocks.rst").write_text(
+        "Intro blocks\n============\n\n"
+        ".. sidebar:: A leading sidebar\n\n"
+        "   Sidebar body.\n\n"
+        ".. topic:: A leading topic\n\n"
+        "   Topic body.\n\n"
+        ".. contents:: On this page\n\n"
+        "First step\n----------\n\n"
+        "First body.\n\n"
+        "Second step\n-----------\n\n"
+        "Second body.\n",
         encoding="utf-8",
     )
     return source

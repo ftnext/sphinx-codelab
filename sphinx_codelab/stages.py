@@ -24,7 +24,11 @@ def mark_intro(first_stage):
     root = first_stage.parent
     intro = None
     for child in root.children[:root.index(first_stage)]:
-        if not isinstance(child, (nodes.Body, nodes.rubric)) or isinstance(child, nodes.Invisible):
+        if (
+            not isinstance(child, (nodes.Body, nodes.rubric, nodes.sidebar, nodes.topic))
+            or isinstance(child, nodes.Invisible)
+            or isinstance(child, nodes.topic) and "contents" in child["classes"]
+        ):
             intro = None
         elif isinstance(child, nodes.container) and "codelab-intro" in child["classes"]:
             intro = None

@@ -52,6 +52,23 @@ def test_single_stage_and_footnote_target(page, codelab):
     expect(page.locator(fragment)).to_be_in_viewport()
 
 
+def test_pre_stage_blocks_hide_except_table_of_contents(page, codelab):
+    page.goto((codelab / "nested" / "intro-blocks.html").as_uri())
+    step(page, 1)
+    sidebar = page.get_by_text("A leading sidebar", exact=True)
+    topic = page.get_by_text("A leading topic", exact=True)
+    contents = page.get_by_text("On this page", exact=True)
+    expect(sidebar).to_be_visible()
+    expect(topic).to_be_visible()
+    expect(contents).to_be_visible()
+
+    page.get_by_role("button", name="次へ").click()
+    step(page, 2)
+    expect(sidebar).to_be_hidden()
+    expect(topic).to_be_hidden()
+    expect(contents).to_be_visible()
+
+
 def test_buttons_history_reload_and_keyboard_stage_list(page, codelab):
     url = tutorial_url(codelab)
     page.goto(url)
