@@ -10,6 +10,9 @@ import pytest
 def source(tmp_path_factory):
     source = tmp_path_factory.mktemp("source")
     shutil.copytree(Path(__file__).resolve().parents[1] / "docs", source, dirs_exist_ok=True)
+    config = source / "conf.py"
+    with config.open("a", encoding="utf-8") as file:
+        file.write('\nhtml_sidebars = {"nested/single": []}\n')
     index = source / "index.rst"
     original = index.read_text(encoding="utf-8")
     index.write_text(

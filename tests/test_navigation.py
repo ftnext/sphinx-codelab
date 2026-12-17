@@ -34,12 +34,15 @@ def test_no_ui_without_stages(page, codelab, name):
     page.goto((codelab / name).as_uri())
     expect(navigation(page)).to_have_count(0)
     expect(page.locator(".codelab-controls")).to_have_count(0)
+    expect(page.locator(".sphinxsidebarwrapper h3").get_by_text("Navigation")).to_be_visible()
 
 
 def test_single_stage_and_footnote_target(page, codelab):
     url = (codelab / "nested" / "single.html").as_uri()
     page.goto(url)
     step(page, 1, total=1)
+    expect(page.locator(".sphinxsidebar")).to_have_count(0)
+    expect(page.locator(".codelab-layout > .codelab-navigation")).to_be_visible()
     expect(page.locator(".codelab-intro")).to_be_visible()
     expect(page.locator(".codelab-intro .rubric")).to_have_text("Before the first stage")
     expect(page.locator("#single-intro")).to_be_attached()
@@ -74,6 +77,10 @@ def test_buttons_history_reload_and_keyboard_stage_list(page, codelab):
     page.goto(url)
     expect(page).to_have_url(url)
     step(page, 1)
+    expect(page.locator(".sphinxsidebar .codelab-navigation")).to_be_visible()
+    expect(page.locator(".sphinxsidebar .searchformwrapper")).to_be_hidden()
+    expect(page.locator(".sphinxsidebar h3").get_by_text("Navigation")).to_be_hidden()
+    expect(page.locator(".codelab-layout > .codelab-navigation")).to_have_count(0)
     expect(page.locator(".codelab-content h1")).to_be_visible()
     expect(page.locator(".codelab-intro")).to_be_visible()
     assert page.evaluate("document.activeElement === document.body")
@@ -182,14 +189,20 @@ def test_full_view_preserves_history_and_uses_hash_on_return(page, codelab):
 
 
 def test_print_and_narrow_layout(page, codelab):
-    page.set_viewport_size({"width": 390, "height": 844})
     page.goto(tutorial_url(codelab) + "#run-python")
     step(page, 2)
-    nav = navigation(page).bounding_box()
-    body = page.locator(".codelab-content").bounding_box()
-    assert nav["y"] + nav["height"] <= body["y"]
-    assert nav["x"] + nav["width"] <= 390
-    assert body["x"] + body["width"] <= 390
+    expect(page.locator(".sphinxsidebar .codelab-navigation")).to_be_visible()
+    for width in (850, 390):
+        page.set_viewport_size({"width": width, "height": 844})
+        expect(page.locator(".codelab-layout > .codelab-navigation")).to_be_visible()
+        expect(page.locator(".sphinxsidebar")).to_be_hidden()
+        nav = navigation(page).bounding_box()
+        body = page.locator(".codelab-content").bounding_box()
+        assert nav["y"] + nav["height"] <= body["y"]
+        assert nav["x"] + nav["width"] <= width
+        assert body["x"] + body["width"] <= width
+    page.set_viewport_size({"width": 1280, "height": 844})
+    expect(page.locator(".sphinxsidebar .codelab-navigation")).to_be_visible()
     page.emulate_media(media="print")
     expect(navigation(page)).to_be_hidden()
     expect(page.locator(".codelab-controls")).to_be_hidden()
@@ -204,6 +217,7 @@ def test_no_javascript(browser, codelab):
         page = context.new_page()
         page.goto(tutorial_url(codelab))
         expect(navigation(page)).to_have_count(0)
+        expect(page.locator(".sphinxsidebar h3").get_by_text("Navigation")).to_be_visible()
         expect(page.locator(".codelab-intro")).to_be_visible()
         expect(stages(page).first).to_be_visible()
         expect(stages(page).nth(1)).to_be_visible()
@@ -217,6 +231,7 @@ def test_failed_initialization_restores_readability(page, codelab):
     page.add_init_script("Element.prototype.scrollIntoView = () => { throw Error('test'); };")
     page.goto(tutorial_url(codelab) + "#run-python")
     expect(navigation(page)).to_have_count(0)
+    expect(page.locator(".sphinxsidebar .searchformwrapper")).to_be_visible()
     expect(page.locator(".codelab-intro")).to_be_visible()
     expect(stages(page).first).to_be_visible()
     expect(stages(page).nth(1)).to_be_visible()

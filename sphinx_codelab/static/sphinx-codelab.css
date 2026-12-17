@@ -1,4 +1,4 @@
-.codelab-layout {
+.codelab-layout.codelab-inline-navigation {
   display: grid;
   grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
   align-items: start;
@@ -9,13 +9,18 @@
   min-width: 0;
 }
 
-.codelab-navigation {
+.codelab-sidebar-empty,
+.codelab-sidebar-slot > :not(.codelab-navigation) {
+  display: none !important;
+}
+
+.codelab-inline-navigation > .codelab-navigation {
   min-width: 0;
   padding-inline-end: 0.75rem;
   border-inline-end: 1px solid currentColor;
 }
 
-.codelab-layout .codelab-navigation ol {
+.codelab-navigation ol {
   margin: 0 0 0.75rem;
   padding: 0;
   list-style: none;
@@ -45,26 +50,25 @@
   display: none !important;
 }
 
-.codelab-layout :is(a, button, h2):focus-visible {
+.codelab-navigation :is(a, button):focus-visible,
+.codelab-content :is(a, button, h2):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-@media screen and (max-width: 48rem) {
-  .codelab-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.codelab-layout.codelab-stacked-navigation {
+  grid-template-columns: minmax(0, 1fr);
+}
 
-  .codelab-navigation {
-    padding-inline-end: 0;
-    padding-block-end: 0.75rem;
-    border-inline-end: 0;
-    border-block-end: 1px solid currentColor;
-  }
+.codelab-stacked-navigation > .codelab-navigation {
+  padding-inline-end: 0;
+  padding-block-end: 0.75rem;
+  border-inline-end: 0;
+  border-block-end: 1px solid currentColor;
 }
 
 @media print {
-  .codelab-layout {
+  .codelab-layout.codelab-inline-navigation {
     display: block;
   }
 
