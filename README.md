@@ -35,6 +35,8 @@ uv run sphinx-build -W -b codelab docs build/codelab
 
 Sphinx 8.1.3、Alabaster 1.0.0、Playwright の Chromium で動作確認しました。Sphinx の標準 HTML 構造とスクリプト・スタイルの読み込みを前提としており、すべてのテーマや MyST での動作は保証していません。検索語からの Stage 選択、進捗の保存、ページ単位の有効化には対応していません。
 
+ほかの拡張が `app.add_node(..., html=(visit, depart))` で登録したノードは Codelab でも描画できます。同じノードに `codelab=` の登録がある場合は、そちらを優先します。ただし、拡張が `builder.name == "html"` のときだけ処理を行う場合、その処理は Codelab では実行されません。HTML 系ビルダーを対象にするには `builder.format == "html"` を使用してください。
+
 テストを再現するには、リポジトリのルートで実行します。
 
 ```sh
