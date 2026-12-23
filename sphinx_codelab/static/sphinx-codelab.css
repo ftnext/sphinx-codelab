@@ -1,0 +1,92 @@
+.codelab-layout.codelab-inline-navigation {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.codelab-content {
+  min-width: 0;
+}
+
+.codelab-sidebar-empty,
+.codelab-sidebar-slot > :not(.codelab-navigation) {
+  display: none !important;
+}
+
+.codelab-inline-navigation > .codelab-navigation {
+  min-width: 0;
+  padding-inline-end: 0.75rem;
+  border-inline-end: 1px solid currentColor;
+}
+
+.codelab-navigation ol {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.codelab-inline-navigation > .codelab-navigation > .logo {
+  font-size: inherit;
+  margin: 0 0 0.5rem;
+}
+
+.codelab-inline-navigation > .codelab-navigation img.logo {
+  max-width: 100%;
+}
+
+.codelab-navigation a[aria-current="step"] {
+  font-weight: bold;
+}
+
+.codelab-navigation button,
+.codelab-controls button {
+  font: inherit;
+  padding: 0.25em 0.5em;
+}
+
+.codelab-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 1.25rem;
+}
+
+.codelab-controls[hidden],
+.codelab-layout .codelab-hidden {
+  display: none !important;
+}
+
+.codelab-navigation :is(a, button):focus-visible,
+.codelab-content :is(a, button, h2):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.codelab-layout.codelab-stacked-navigation {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.codelab-stacked-navigation > .codelab-navigation {
+  padding-inline-end: 0;
+  padding-block-end: 0.75rem;
+  border-inline-end: 0;
+  border-block-end: 1px solid currentColor;
+}
+
+@media print {
+  .codelab-layout.codelab-inline-navigation {
+    display: block;
+  }
+
+  .codelab-layout .codelab-hidden {
+    display: block !important;
+  }
+
+  .codelab-navigation,
+  .codelab-controls {
+    display: none !important;
+  }
+}
