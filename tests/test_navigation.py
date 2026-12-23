@@ -200,6 +200,17 @@ def test_replaced_sidebar_keeps_home_link(page, codelab, width):
     expect(page).to_have_url((codelab / "index.html").as_uri())
 
 
+def test_replaced_sidebar_keeps_image_and_project_name_links(page, codelab_with_logo):
+    page.goto(tutorial_url(codelab_with_logo))
+    nav = navigation(page)
+    stage_list = nav.locator("ol")
+    for label in ("Logo", "sphinx-codelab"):
+        link = nav.get_by_role("link", name=label, exact=True)
+        expect(link).to_be_visible()
+        expect(link).to_have_attribute("href", "index.html")
+        assert link.bounding_box()["y"] < stage_list.bounding_box()["y"]
+
+
 def test_print_and_narrow_layout(page, codelab):
     page.goto(tutorial_url(codelab) + "#run-python")
     step(page, 2)

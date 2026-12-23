@@ -22,9 +22,9 @@
     const main = content.closest("main, [role='main']") || content;
     const sidebar = document.querySelector(".sphinxsidebar");
     const sidebarSlot = sidebar?.querySelector(".sphinxsidebarwrapper") || sidebar;
-    const home = sidebarSlot?.querySelector(".logo a[href], a.logo[href]")?.closest(".logo");
-    const homeParent = home?.parentNode;
-    const homeNext = home?.nextSibling;
+    const homeLinks = sidebarSlot?.querySelectorAll(".logo a[href], a.logo[href]") || [];
+    const homeBlocks = [...new Set([...homeLinks].map(link => link.closest(".logo")))];
+    const homePositions = homeBlocks.map(block => [block, block.parentNode, block.nextSibling]);
     const narrowScreen = window.matchMedia("screen and (max-width: 48rem)");
     const layout = document.createElement("div");
     layout.className = "codelab-layout";
@@ -149,7 +149,7 @@
       layout.append(content);
       content.classList.add("codelab-content");
       content.append(controls);
-      if (home) navigation.prepend(home);
+      navigation.prepend(...homeBlocks);
       sidebarSlot?.classList.add("codelab-sidebar-slot");
       placeNavigation();
       showHash();
@@ -159,7 +159,9 @@
       [...stages, ...intros].forEach(element => element.classList.remove("codelab-hidden"));
       content.classList.remove("codelab-content");
       controls.remove();
-      if (home) homeParent.insertBefore(home, homeNext);
+      for (const [block, parent, next] of homePositions.reverse()) {
+        parent.insertBefore(block, next);
+      }
       navigation.remove();
       sidebarSlot?.classList.remove("codelab-sidebar-slot");
       sidebar?.classList.remove("codelab-sidebar-empty");
